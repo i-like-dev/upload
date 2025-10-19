@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>檔案上傳系統 - 導向中</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333333;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            padding: 2rem;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 2rem;
+            border: 2px solid #e5e5e5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .upload-icon {
+            width: 24px;
+            height: 24px;
+            fill: #666666;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            color: #333333;
+        }
+        
+        .status {
+            color: #666666;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        
+        .countdown {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #333333;
+            margin-bottom: 2rem;
+        }
+        
+        .manual-button {
+            background: #333333;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .manual-button:hover {
+            background: #555555;
+        }
+        
+        .info {
+            font-size: 0.8rem;
+            color: #999999;
+            line-height: 1.4;
+        }
+        
+        .loading-dots {
+            display: inline-block;
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="logo">
+            <svg class="upload-icon" viewBox="0 0 24 24">
+                <path d="M9,16V10H5L12,3L19,10H15V16H9M5,20V18H19V20H5Z"/>
+            </svg>
+        </div>
+        
+        <h1>檔案上傳系統</h1>
+        
+        <div class="status">
+            <span class="loading-text">正在導向<span class="loading-dots"></span></span>
+        </div>
+        
+        <div class="countdown" id="countdown">5</div>
+        
+        <a href="https://script.google.com/macros/s/AKfycbwul9PmLshZBcCXRpAW8JzM9S-aj3VsGmu2vFu6geiwGCNsPtOjKE0M-JjGPgJEv-JtyA/exec" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="manual-button"
+           id="manualButton">
+            手動前往
+        </a>
+        
+        <div class="info">
+            系統將自動導向至檔案上傳頁面<br>
+            如未自動導向，請點擊上方按鈕<br><br>
+            <span style="color: #ff6b6b; font-size: 0.75rem;">
+                ⚠️ 境外使用者可能需要透過VPN連線
+            </span>
+        </div>
+    </main>
+
+    <script>
+        let countdown = 5;
+        const countdownElement = document.getElementById('countdown');
+        const manualButton = document.getElementById('manualButton');
+        
+        // 倒數計時器
+        const timer = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(timer);
+                redirectToUpload();
+            }
+        }, 1000);
+        
+        // 導向函數
+        function redirectToUpload() {
+            const uploadUrl = 'https://script.google.com/macros/s/AKfycbwul9PmLshZBcCXRpAW8JzM9S-aj3VsGmu2vFu6geiwGCNsPtOjKE0M-JjGPgJEv-JtyA/exec';
+            
+            // 開啟新視窗
+            const newWindow = window.open(uploadUrl, '_blank', 'noopener,noreferrer');
+            
+            // 5秒後關閉當前視窗
+            setTimeout(() => {
+                window.close();
+            }, 5000);
+        }
+        
+        // 手動按鈕點擊事件
+        manualButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            clearInterval(timer);
+            redirectToUpload();
+        });
+        
+        // 頁面載入後立即開始倒數
+        window.addEventListener('load', () => {
+            // 可以在這裡添加額外的初始化邏輯
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'990c4601673249f7',t:'MTc2MDgzNDk0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
